@@ -6,10 +6,18 @@ test('Smoke: Tirion CLI invocation', () => {
   expect(output).toContain('0.6.0');
 });
 
+import * as os from 'os';
+import * as path from 'path';
+import { saveCheckpoint, loadCheckpoint } from '../../src/main';
+
 test('Smoke: Checkpoint persistence and recovery', () => {
-  const state = { runCount: 5 };
-  fs.writeFileSync('checkpoint.json', JSON.stringify(state));
-  const recovered = JSON.parse(fs.readFileSync('checkpoint.json', 'utf-8'));
-  expect(recovered.runCount).toBe(5);
-  fs.unlinkSync('checkpoint.json');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'checkpoint-test-'));
+  try {
+    const state = { runCount: 5 };
+    saveCheckpoint(state, tmpDir);
+    const recovered = loadCheckpoint(tmpDir);
+    expect(recovered.runCount).toBe(5);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

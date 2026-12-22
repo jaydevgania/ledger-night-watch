@@ -2,13 +2,14 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 // Persistence simulation
-export const saveCheckpoint = (state: any) => {
-  fs.writeFileSync('checkpoint.json', JSON.stringify(state));
+export const saveCheckpoint = (state: any, dir: string = '.') => {
+  fs.writeFileSync(path.join(dir, 'checkpoint.json'), JSON.stringify(state));
 };
 
-export const loadCheckpoint = () => {
-  if (fs.existsSync('checkpoint.json')) {
-    return JSON.parse(fs.readFileSync('checkpoint.json', 'utf-8'));
+export const loadCheckpoint = (dir: string = '.') => {
+  const p = path.join(dir, 'checkpoint.json');
+  if (fs.existsSync(p)) {
+    return JSON.parse(fs.readFileSync(p, 'utf-8'));
   }
   return null;
 };
