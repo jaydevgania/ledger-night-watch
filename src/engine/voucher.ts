@@ -5,6 +5,5 @@ export interface Voucher {
 }
 
 export const checkBalance = (vouchers: Voucher[]): number => {
-  // BUG: rounding down instead of standard rounding
-  return vouchers.reduce((acc, v) => acc + Math.floor(v.amount), 0);
+  return Math.round(vouchers.reduce((acc, v) => acc + v.amount, 0));
 };
