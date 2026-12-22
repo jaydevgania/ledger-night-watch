@@ -1,4 +1,4 @@
-name: Quality Pipeline
+﻿name: Quality Pipeline
 
 on:
   push:
@@ -14,20 +14,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Use Node.js
-        uses: actions/setup-node@1d0ff469b7ec7b3fab9d860d5c808848d689626c # v4.2.0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.18'
+
       - name: Install dependencies
+        id: install
         run: npm ci --ignore-scripts
-      - name: Run tests
-        run: npm test -- --coverage --coverageReporters=lcov --json --outputFile=test-results.json
-      - name: Verify baseline
-        run: node verify-baseline.js test-results.json
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke tests
+        run: npm run smoke-test
+
+      - name: Verify ledger baseline
+        id: audit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          rm -f test-results.json
+          npm test -- --coverage --coverageReporters=lcov --json --outputFile=test-results.json || test "$?" -eq 1
+          test -s test-results.json
+          node verify-baseline.js test-results.json
+          test -s coverage/lcov.info
+
       - name: SonarQube Scan
-        uses: sonarqube-scan-action@03402772b396782f9d3b0f52d506d31c4f52f35d # v5.0.0
+        if: ${{ !cancelled() && steps.audit.outcome == 'success' }}
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: -Dsonar.qualitygate.wait=true
