@@ -43,21 +43,21 @@ jobs:
       - name: Smoke tests
         run: npm run smoke-test
 
-      - name: Verify ledger baseline
+      - name: Verify ledger candidate
         id: audit
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           rm -f test-results.json
           npm test -- --coverage --coverageReporters=lcov --json --outputFile=test-results.json || test "$?" -eq 1
           test -s test-results.json
-          node verify-baseline.js test-results.json
+          node verify-baseline.js --candidate test-results.json
           test -s coverage/lcov.info
 
       - name: SonarQube Scan
         if: ${{ !cancelled() && steps.audit.outcome == 'success' }}
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
+        uses: SonarSource/sonarqube-scan-action@03402772b396782f9d3b0f52d506d31c4f52f35d
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
         with:
-                    args: -Dsonar.qualitygate.wait=false
+          args: -Dsonar.qualitygate.wait=true
