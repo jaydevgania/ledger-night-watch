@@ -55,7 +55,7 @@ jobs:
 
       - name: SonarQube Scan
         if: ${{ !cancelled() && steps.audit.outcome == 'success' }}
-        uses: SonarSource/sonarqube-scan-action@03402772b396782f9d3b0f52d506d31c4f52f35d
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
