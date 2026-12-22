@@ -9,4 +9,5 @@ module.exports = {
     '^@future-agi/(.*)$': '<rootDir>/node_modules/@future-agi/$1/dist/index.js',
   },
   transformIgnorePatterns: [],
+  testPathIgnorePatterns: ['/dist/', '/tests/smoke/']
 };

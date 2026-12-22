@@ -11,7 +11,7 @@ export class OmegaAuditor {
 }
 
 export class OmegaFixer extends Fixer {
-  async fix(issueId: string) {
+  async fix(issueId: string): Promise<string> {
     // Invoke `tirion --prompt`
     return await runTirionCommand(`fix ${issueId}`);
   }

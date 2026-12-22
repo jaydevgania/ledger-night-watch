@@ -6,4 +6,7 @@ const MODEL_CONFIG = {
   maxRetries: 2,
 };
 
-mainLoop(MODEL_CONFIG);
+mainLoop(MODEL_CONFIG).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
