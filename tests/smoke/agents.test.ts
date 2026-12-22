@@ -17,9 +17,6 @@ test('Smoke: Tirion CLI invocation', () => {
   expect(version).toContain('0.6');
 });
 
-import * as os from 'os';
-import * as path from 'path';
-
 test('Smoke: Checkpoint recovery', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'checkpoint-test-'));
   try {
