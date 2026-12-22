@@ -5,5 +5,5 @@ export interface Voucher {
 }
 
 export const checkBalance = (vouchers: Voucher[]): number => {
-  return vouchers.reduce((acc, v) => acc + Math.round(v.amount), 0);
+  return Math.round(vouchers.reduce((acc, v) => acc + v.amount, 0));
 };
