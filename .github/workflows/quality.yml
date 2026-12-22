@@ -1,4 +1,10 @@
-﻿name: Quality Pipeline
+﻿name: Install Tirion CLI
+run: |
+	curl -fsSL 	https://raw.githubusercontent.com/tirioncode/tirion/b444b88eeaa0f5767c575011a77dfcdf78b6b376/in	stall.sh -o "$RUNNER_TEMP/tirion-install.sh"
+          sh "$RUNNER_TEMP/tirion-install.sh" --no-app --version 0.6.0 --no-shell-update
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+name: Quality Pipeline
 
 on:
   push:
