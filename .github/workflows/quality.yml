@@ -1,4 +1,4 @@
-name: Quality Pipeline
+﻿name: Quality Pipeline
 on: [push, pull_request]
 jobs:
   test:
@@ -6,10 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Use Node.js
-        uses: actions/setup-node@1d0ff469b7ec7b3fab9d860d5c808848d689626c # v4.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4.2.0
         with:
           node-version: '22.18'
       - run: npm ci --ignore-scripts
       - run: npm test -- --coverage --coverageReporters=lcov
       - name: SonarQube Scan
-        uses: sonarsource/sonarqube-scan-action@03402772b396782f9d3b0f52d506d31c4f52f35d # v5.0.0
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v5.0.0
+
